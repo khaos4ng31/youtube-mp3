@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM XSS Demonstration</title>
+</head>
+<body>
+    <h1>Profile Page</h1>
+    
+    <p id="greeting">Hello, Guest!</p>
+
+    <script>
+        // 1. THE SOURCE: We get untrusted input directly from the user via a prompt.
+        // In a real application, this might come from the URL hash (window.location.hash) 
+        // or a form input.
+        let userInput = prompt("Please enter your name for your profile:");
+
+        // 2. THE SINK: We take that untrusted input and pass it to a dangerous execution point.
+        // innerHTML parses the string as raw HTML, allowing scripts to run.
+        if (userInput) {
+            document.getElementById("greeting").innerHTML = "Hello, " + userInput + "!";
+        }
+    </script>
+</body>
+</html>
